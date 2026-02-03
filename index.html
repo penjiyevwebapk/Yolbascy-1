@@ -1,0 +1,2395 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ýolbaşçy Žurnal - Köýtendag etrabynyň çagalar sungat mekdebi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #2b2d42;
+            --gray: #8d99ae;
+            --danger: #ef233c;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --info: #4895ef;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --radius: 12px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* App Container */
+        .app-container {
+            max-width: 100%;
+            min-height: 100vh;
+            background: white;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1.2rem 1.5rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            flex: 1;
+        }
+
+        .logo-text h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            text-align: left;
+        }
+
+        .date-time {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .date {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .time {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 1.5rem;
+        }
+
+        /* Compact Stats Row */
+        .stats-row {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: var(--radius);
+            padding: 0.8rem;
+            margin-bottom: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0.4rem;
+        }
+
+        .stat-item h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 3px;
+            line-height: 1;
+        }
+
+        .stat-item p {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            line-height: 1.2;
+        }
+
+        /* Action Bar - Side by Side */
+        .action-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--success) 0%, #4895ef 100%);
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .action-btn:active {
+            transform: scale(0.97);
+            opacity: 0.9;
+        }
+
+        .action-btn.add {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        /* Table Container */
+        .table-container {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        /* Table */
+        .workers-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .workers-table thead {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .workers-table th {
+            padding: 1rem;
+            text-align: left;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            vertical-align: top;
+        }
+
+        .workers-table th.sortable {
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .workers-table th.sortable:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .workers-table th i {
+            margin-left: 5px;
+            font-size: 0.8rem;
+        }
+
+        /* Column widths */
+        .workers-table th:nth-child(1) { width: 8%; } /* № */
+        .workers-table th:nth-child(2) { width: 30%; } /* Işgär */
+        .workers-table th:nth-child(3) { width: 15%; } /* Status */
+        .workers-table th:nth-child(4) { width: 20%; } /* Sebäbi */
+        .workers-table th:nth-child(5) { width: 20%; } /* Wagty */
+
+        .workers-table td {
+            padding: 1rem;
+            vertical-align: top;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .workers-table tbody tr {
+            border-bottom: 1px solid #ecf0f1;
+            transition: background 0.2s;
+        }
+
+        .workers-table tbody tr:active {
+            background: #f8f9fa;
+        }
+
+        /* Serial Number */
+        .serial-number {
+            font-weight: 600;
+            color: var(--primary);
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* Worker Name with Contact Menu */
+        .worker-name-cell {
+            position: relative;
+        }
+
+        .worker-name {
+            cursor: pointer;
+            padding: 0;
+            display: block;
+            transition: color 0.2s;
+        }
+
+        .worker-name.active {
+            color: var(--primary);
+        }
+
+        .worker-name.inactive {
+            color: var(--gray);
+            opacity: 0.7;
+        }
+
+        .contact-menu {
+            position: absolute;
+            top: 50%;
+            right: -180px;
+            transform: translateY(-50%) scale(0.8);
+            transform-origin: left center;
+            background: white;
+            border-radius: 12px;
+            padding: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+        }
+
+        .contact-menu.show {
+            transform: translateY(-50%) scale(1);
+            opacity: 1;
+            visibility: visible;
+            right: -160px;
+        }
+
+        .contact-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: var(--success);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .contact-btn:active {
+            transform: scale(0.9);
+        }
+
+        .contact-btn.sms {
+            background: var(--primary);
+        }
+
+        .worker-fullname {
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .family-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .first-name {
+            font-size: 0.9rem;
+        }
+
+        .father-name {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .worker-subject {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        .worker-type-label {
+            font-size: 0.75rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+            min-width: 80px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .status-present {
+            background: rgba(76, 201, 240, 0.15);
+            color: var(--success);
+        }
+
+        .status-absent {
+            background: rgba(239, 35, 60, 0.15);
+            color: var(--danger);
+        }
+
+        .status-late {
+            background: rgba(248, 150, 30, 0.15);
+            color: var(--warning);
+        }
+
+        /* Reason */
+        .reason {
+            color: var(--gray);
+            font-size: 0.9rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            width: 100%;
+        }
+
+        /* Time */
+        .time-cell {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 1.5rem;
+            backdrop-filter: blur(2px);
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: white;
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.show .modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #ecf0f1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .selected-worker-info {
+            padding: 0.5rem 1.5rem;
+            background: #f8f9fa;
+            border-bottom: 1px solid #ecf0f1;
+            font-size: 0.9rem;
+        }
+
+        .selected-worker-info strong {
+            color: var(--primary);
+        }
+
+        .close-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: #f8f9fa;
+            color: var(--danger);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-weight: bold;
+        }
+
+        .close-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .close-btn:active {
+            transform: scale(0.9);
+        }
+
+        .modal-content {
+            padding: 1.5rem;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .form-group label.required::after {
+            content: " *";
+            color: var(--danger);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-control.error {
+            border-color: var(--danger);
+        }
+
+        .error-message {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* Phone input without prefix */
+        .phone-input {
+            padding-left: 12px !important;
+        }
+
+        /* Custom dropdown for skills */
+        .custom-dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            background: white;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--dark);
+        }
+
+        .dropdown-toggle:after {
+            content: "▼";
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+
+        .dropdown-toggle.open:after {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            margin-top: 4px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 100;
+            display: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-bottom: 1px solid #f8f9fa;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background: #f8f9fa;
+        }
+
+        .dropdown-item.selected {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Worker Profile */
+        .worker-profile {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .worker-avatar-large {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: white;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .worker-profile-info h4 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .worker-profile-info p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .info-section {
+            padding: 1.5rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .info-value {
+            color: var(--gray);
+            text-align: right;
+        }
+
+        .instruments-section {
+            padding: 1.5rem;
+        }
+
+        .instruments-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .instrument-tag {
+            padding: 8px 16px;
+            background: #ecf0f1;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .instrument-tag.primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 1.5rem;
+        }
+
+        .action-buttons.three-col {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .btn {
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #ecf0f1;
+            color: var(--dark);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning) 0%, #e67e22 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, #c0392b 100%);
+            color: white;
+        }
+
+        /* Worker Type Selection */
+        .worker-type-selection {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 1.5rem 0;
+        }
+
+        .worker-type-btn {
+            padding: 16px;
+            border: 2px solid #ecf0f1;
+            background: white;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .worker-type-btn:active {
+            transform: scale(0.97);
+        }
+
+        .worker-type-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Message Modal */
+        .message-type {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 1.5rem 0;
+        }
+
+        .message-type-btn {
+            padding: 12px;
+            border: 2px solid #ecf0f1;
+            background: white;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .message-type-btn:active {
+            transform: scale(0.97);
+        }
+
+        .message-type-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .worker-selection {
+            max-height: 250px;
+            overflow-y: auto;
+            margin: 1.5rem 0;
+            display: none;
+        }
+
+        .worker-selection.show {
+            display: block;
+        }
+
+        .selection-item {
+            padding: 12px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .selection-item:active {
+            background: #f8f9fa;
+        }
+
+        .selection-item.selected {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.1);
+        }
+
+        .selection-item-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .selection-item-subject {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .selected-count {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            background: var(--primary);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Send Options */
+        .send-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .send-options.show {
+            display: grid;
+        }
+
+        .send-btn {
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .send-btn:active {
+            transform: scale(0.97);
+        }
+
+        .send-btn.online {
+            background: linear-gradient(135deg, var(--success) 0%, #4895ef 100%);
+        }
+
+        .send-btn.sms {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            transform: translateY(-100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .notification-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--success);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .notification-message {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--gray);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Confirmation Modal */
+        .confirmation-modal .modal-content {
+            text-align: center;
+        }
+
+        .confirmation-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(239, 35, 60, 0.1);
+            color: var(--danger);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .confirmation-message {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        /* Date input formatting */
+        .date-input {
+            padding: 12px;
+            font-size: 1rem;
+        }
+
+        /* Form row for names */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.1rem;
+                text-align: center;
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .stats-row {
+                padding: 0.6rem;
+                gap: 0.3rem;
+            }
+            
+            .stat-item h3 {
+                font-size: 1.3rem;
+            }
+            
+            .stat-item p {
+                font-size: 0.7rem;
+            }
+            
+            .action-bar {
+                gap: 8px;
+            }
+            
+            .action-btn {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+            
+            .workers-table th,
+            .workers-table td {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+            
+            .contact-menu {
+                right: -150px;
+            }
+            
+            .contact-menu.show {
+                right: -130px;
+            }
+            
+            .modal {
+                max-height: 80vh;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .date-time {
+                text-align: left;
+                width: 100%;
+            }
+            
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(2, 1fr);
+                gap: 0.5rem;
+            }
+            
+            .action-bar {
+                flex-direction: row;
+            }
+            
+            .workers-table {
+                font-size: 0.85rem;
+            }
+            
+            .workers-table th,
+            .workers-table td {
+                padding: 0.6rem;
+            }
+            
+            .status-badge {
+                min-width: 60px;
+                padding: 4px 8px;
+                font-size: 0.8rem;
+            }
+            
+            .contact-btn {
+                width: 36px;
+                height: 36px;
+            }
+            
+            .contact-menu {
+                right: -140px;
+            }
+            
+            .contact-menu.show {
+                right: -120px;
+            }
+            
+            .worker-type-selection {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-school"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Köýtendag etrabynyň çagalar sungat mekdebi</h1>
+                    <p>Ýolbaşçy paneli</p>
+                </div>
+            </div>
+            <div class="date-time">
+                <div class="date" id="currentDate">... ýüklenýär</div>
+                <div class="time" id="currentTime">00:00:00</div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Compact Stats Row -->
+            <div class="stats-row">
+                <div class="stat-item">
+                    <h3 id="totalWorkers">0</h3>
+                    <p>Jemi işgär</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="presentWorkers">0</h3>
+                    <p>Işde işgär</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="absentWorkers">0</h3>
+                    <p>Ýok işgär</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="lateWorkers">0</h3>
+                    <p>Gijä galan</p>
+                </div>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="action-bar">
+                <button class="action-btn" id="messageBtn">
+                    <i class="fas fa-paper-plane"></i>
+                    Habar ibermek
+                </button>
+                <button class="action-btn" id="refreshBtn">
+                    <i class="fas fa-sync-alt"></i>
+                    Täzele
+                </button>
+            </div>
+
+            <!-- Workers Table -->
+            <div class="table-container">
+                <table class="workers-table">
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Familiýasy<br>Ady<br>Atasynyň ady</th>
+                            <th>Status</th>
+                            <th>Sebäbi</th>
+                            <th class="sortable" id="sortTime">Wagty <i class="fas fa-sort"></i></th>
+                        </tr>
+                    </thead>
+                    <tbody id="workersTableBody">
+                        <!-- Workers will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- Worker Actions Modal -->
+        <div class="modal-overlay" id="workerActionsModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Amallar</h3>
+                    <button class="close-btn" id="closeActionsModal">&times;</button>
+                </div>
+                <div class="selected-worker-info" id="selectedWorkerInfo">
+                    <!-- Selected worker info will appear here -->
+                </div>
+                <div class="modal-content">
+                    <div class="action-buttons three-col">
+                        <button class="btn btn-primary" id="callWorkerBtn">
+                            <i class="fas fa-phone"></i> Jaň et
+                        </button>
+                        <button class="btn btn-primary" id="smsWorkerBtn">
+                            <i class="fas fa-sms"></i> SMS
+                        </button>
+                        <button class="btn btn-warning" id="editWorkerBtn2">
+                            <i class="fas fa-edit"></i> Düzetmek
+                        </button>
+                        <button class="btn btn-secondary" id="workerDetailsBtn">
+                            <i class="fas fa-info-circle"></i> Maglumat
+                        </button>
+                        <button class="btn btn-danger" id="deleteWorkerBtn">
+                            <i class="fas fa-trash"></i> Öçürmek
+                        </button>
+                        <button class="btn btn-secondary" id="closeActionsBtn">
+                            <i class="fas fa-times"></i> Ýapmak
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confirmation Modal -->
+        <div class="modal-overlay" id="confirmationModal">
+            <div class="modal confirmation-modal">
+                <div class="modal-header">
+                    <h3>Barlag</h3>
+                    <button class="close-btn" id="closeConfirmationModal">&times;</button>
+                </div>
+                <div class="modal-content">
+                    <div class="confirmation-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="confirmation-message" id="confirmationMessage">
+                        Bu işgäri hakykatdan hem öçürmek isleýäňizmi?
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" id="cancelDeleteBtn">Ýok</button>
+                        <button class="btn btn-danger" id="confirmDeleteBtn">Hawa</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Worker Details Modal -->
+        <div class="modal-overlay" id="workerDetailsModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Işgär maglumatlary</h3>
+                    <button class="close-btn" id="closeDetailsModal">&times;</button>
+                </div>
+                <div class="worker-profile">
+                    <div class="worker-avatar-large" id="detailAvatar">M</div>
+                    <div class="worker-profile-info">
+                        <h4 id="detailName">Merdan Berdiýew</h4>
+                        <p id="detailStatus">Işde</p>
+                    </div>
+                </div>
+                <div class="info-section">
+                    <div class="info-row">
+                        <span class="info-label">Telefon</span>
+                        <span class="info-value" id="detailPhone">+993 65 123456</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Işçi kody</span>
+                        <span class="info-value" id="detailCode">123</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Doglan güni</span>
+                        <span class="info-value" id="detailBirthday">15.03.1985</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Sagat sany</span>
+                        <span class="info-value" id="detailHours">20 sagat/hepde</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Iş wagty</span>
+                        <span class="info-value" id="detailTime">08:15</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Sebäbi</span>
+                        <span class="info-value" id="detailReason">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Tipi</span>
+                        <span class="info-value" id="detailType">Mugallym</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Onlaýn</span>
+                        <span class="info-value" id="detailOnline">
+                            <i class="fas fa-circle" style="color: var(--success);"></i> Bagly
+                        </span>
+                    </div>
+                </div>
+                <div class="instruments-section">
+                    <h4 style="margin-bottom: 1rem; color: var(--dark);" id="skillsTitle">Okadýan hünärleri</h4>
+                    <div class="instruments-grid" id="detailInstruments">
+                        <!-- Instruments will be added here -->
+                    </div>
+                </div>
+                <div class="modal-content">
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" id="closeDetailsBtn">Ýapmak</button>
+                        <button class="btn btn-warning" id="editWorkerBtn">
+                            <i class="fas fa-edit"></i> Düzetmek
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Worker Modal -->
+        <div class="modal-overlay" id="editWorkerModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Işgäri düzetmek</h3>
+                    <button class="close-btn" id="closeEditWorkerModal">&times;</button>
+                </div>
+                <div class="modal-content">
+                    <form id="editWorkerForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="editWorkerLastName" class="required">Familiýasy</label>
+                                <input type="text" id="editWorkerLastName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="editWorkerFirstName" class="required">Ady</label>
+                                <input type="text" id="editWorkerFirstName" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editWorkerFatherName" class="required">Atasynyň ady</label>
+                            <input type="text" id="editWorkerFatherName" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editWorkerPhone" class="required">Telefon nomeri</label>
+                            <input type="tel" id="editWorkerPhone" class="form-control phone-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editWorkerCode" class="required">Işçi kody</label>
+                            <input type="text" id="editWorkerCode" class="form-control" maxlength="3" pattern="[0-9]{3}" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editWorkerBirthday">Doglan güni</label>
+                            <input type="text" id="editWorkerBirthday" class="form-control date-input" placeholder="gg.aa.ýýýý">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editWorkerHours" class="required">Sagat sany (hepdede)</label>
+                            <input type="number" id="editWorkerHours" class="form-control" min="1" max="36" placeholder="Sagat sanyny ýazyň" required>
+                        </div>
+                        
+                        <div class="form-group custom-dropdown">
+                            <label class="required">Esasy hünäri/Wezipesi</label>
+                            <div class="dropdown-toggle" id="editWorkerSkillToggle">
+                                Saýlaň...
+                            </div>
+                            <div class="dropdown-menu" id="editWorkerSkillDropdown">
+                                <!-- Skills will be added here -->
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button type="button" class="btn btn-secondary" id="cancelEditWorkerBtn">Ýapmak</button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Ýatda sakla
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message Modal -->
+        <div class="modal-overlay" id="messageModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Habar ibermek</h3>
+                    <button class="close-btn" id="closeMessageModal">&times;</button>
+                </div>
+                <div class="modal-content">
+                    <div class="form-group">
+                        <label for="messageText">Habar teksti *</label>
+                        <textarea id="messageText" class="form-control" rows="4" placeholder="Habaryňyzy ýazyň..." required></textarea>
+                    </div>
+                    
+                    <div class="message-type">
+                        <button class="message-type-btn active" data-type="all">Hemmesine</button>
+                        <button class="message-type-btn" data-type="specific">Aýratyn</button>
+                    </div>
+                    
+                    <div class="worker-selection" id="workerSelection">
+                        <!-- Worker selection will be added here -->
+                    </div>
+                    
+                    <div class="send-options" id="sendOptions">
+                        <button class="send-btn online" id="sendOnline">
+                            <i class="fas fa-wifi"></i> Online
+                        </button>
+                        <button class="send-btn sms" id="sendSMS">
+                            <i class="fas fa-sms"></i> SMS
+                        </button>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" id="cancelMessageBtn">Ýapmak</button>
+                        <button class="btn btn-primary disabled" id="nextStepBtn">
+                            <i class="fas fa-arrow-right"></i> Dowam et
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Skills data
+        const teacherSkills = [
+            "Akkordeon", "Baglama", "Çeň", "Dutar", "Fleýta", "Fortepiano", 
+            "Gyjak", "Hor", "Kanun", "Klarnet", "Orkestr",
+            "Plektrli dutar", "Saz edebiýaty", "Saz nazaryýeti"
+        ];
+
+        const staffSkills = [
+            "Hojalyk müdiri", "Bagban", "Sakçy", "Tämizlikçi"
+        ];
+
+        // Workers data (initially empty)
+        let workers = [];
+
+        // State variables
+        let currentWorkerId = null;
+        let selectedWorkers = [];
+        let messageType = 'all';
+        let activeContactMenu = null;
+        let timeSortDirection = 'asc';
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+        });
+
+        function initApp() {
+            updateDateTime();
+            loadWorkers();
+            setupEventListeners();
+            
+            setInterval(updateDateTime, 1000);
+            setInterval(checkWorkersStatus, 5000); // Check every 5 seconds
+        }
+
+        function updateDateTime() {
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+            const date = `${day}.${month}.${year} ýyl`;
+            
+            const time = now.toLocaleTimeString('tk-TM');
+            
+            document.getElementById('currentDate').textContent = date;
+            document.getElementById('currentTime').textContent = time;
+        }
+
+        function loadWorkers() {
+            try {
+                const savedWorkers = localStorage.getItem('saz_mekdep_workers');
+                if (savedWorkers) {
+                    workers = JSON.parse(savedWorkers);
+                    renderWorkersTable();
+                } else {
+                    // If no workers exist, show empty table
+                    renderWorkersTable();
+                }
+            } catch (e) {
+                console.error('Işgärler ýüklenmedi:', e);
+                workers = [];
+                renderWorkersTable();
+            }
+        }
+
+        function checkWorkersStatus() {
+            // Check for worker heartbeats
+            workers.forEach(worker => {
+                try {
+                    const heartbeatKey = `worker_heartbeat_${worker.code}`;
+                    const heartbeatData = localStorage.getItem(heartbeatKey);
+                    
+                    if (heartbeatData) {
+                        const heartbeat = JSON.parse(heartbeatData);
+                        const heartbeatTime = new Date(heartbeat.timestamp);
+                        const now = new Date();
+                        const diffMinutes = (now - heartbeatTime) / (1000 * 60);
+                        
+                        // If last heartbeat was more than 2 minutes ago, mark as offline
+                        worker.online = diffMinutes < 2;
+                    } else {
+                        worker.online = false;
+                    }
+                    
+                    // Check for status updates
+                    const statusKey = `worker_status_${worker.code}`;
+                    const statusData = localStorage.getItem(statusKey);
+                    
+                    if (statusData) {
+                        const status = JSON.parse(statusData);
+                        worker.status = status.status;
+                        worker.reason = status.reason;
+                        worker.time = status.time;
+                        worker.lastUpdate = status.timestamp;
+                    }
+                } catch (e) {
+                    console.error(`Işgär ${worker.code} statusy barlanmady:`, e);
+                }
+            });
+            
+            renderWorkersTable();
+        }
+
+        function renderWorkersTable() {
+            const tbody = document.getElementById('workersTableBody');
+            
+            if (workers.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 2rem;">
+                            <div class="loading">
+                                <i class="fas fa-users" style="font-size: 2rem; margin-bottom: 1rem; color: var(--gray);"></i>
+                                <p>Işgär ýok. Işgärler öz maglumatlaryny girizerler.</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                updateStats();
+                return;
+            }
+            
+            tbody.innerHTML = '';
+            
+            // Sort workers by time if needed
+            let sortedWorkers = [...workers];
+            if (timeSortDirection) {
+                sortedWorkers.sort((a, b) => {
+                    const timeA = a.time || '00:00';
+                    const timeB = b.time || '00:00';
+                    if (timeSortDirection === 'asc') {
+                        return timeA.localeCompare(timeB);
+                    } else {
+                        return timeB.localeCompare(timeA);
+                    }
+                });
+            }
+            
+            sortedWorkers.forEach((worker, index) => {
+                const row = document.createElement('tr');
+                
+                // Status badge
+                let statusClass = '';
+                let statusText = '';
+                switch(worker.status) {
+                    case 'present':
+                        statusClass = 'status-present';
+                        statusText = 'Işde';
+                        break;
+                    case 'absent':
+                        statusClass = 'status-absent';
+                        statusText = 'Ýok';
+                        break;
+                    case 'late':
+                        statusClass = 'status-late';
+                        statusText = 'Giç';
+                        break;
+                    default:
+                        statusClass = 'status-present';
+                        statusText = 'Işde';
+                }
+                
+                // Online status class
+                const onlineClass = worker.online ? 'active' : 'inactive';
+                
+                // Type icon
+                const typeIcon = worker.type === 'teacher' ? 'fa-chalkboard-teacher' : 'fa-tools';
+                const typeText = worker.type === 'teacher' ? 'Mugallym' : 'Hojalyk işgäri';
+                const skillText = worker.type === 'teacher' ? 'Hünäri' : 'Wezipesi';
+                
+                row.innerHTML = `
+                    <td class="serial-number">${index + 1}</td>
+                    <td class="worker-name-cell">
+                        <div class="worker-name ${onlineClass}" data-id="${worker.id}">
+                            <div class="worker-fullname">
+                                <span class="family-name">${worker.lastName}</span>
+                                <span class="first-name">${worker.firstName}</span>
+                                <span class="father-name">${worker.fatherName}</span>
+                            </div>
+                            <div class="contact-menu" id="contactMenu${worker.id}">
+                                <button class="contact-btn call" data-id="${worker.id}">
+                                    <i class="fas fa-phone"></i>
+                                </button>
+                                <button class="contact-btn sms" data-id="${worker.id}">
+                                    <i class="fas fa-sms"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="worker-type-label">${typeText}</div>
+                        <div class="worker-subject">${skillText}: ${worker.primarySkill}</div>
+                    </td>
+                    <td style="text-align: center;">
+                        <div class="status-badge ${statusClass}">${statusText}</div>
+                    </td>
+                    <td>
+                        <div class="reason">${worker.reason || '-'}</div>
+                    </td>
+                    <td class="time-cell">${worker.time || '-'}</td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+            
+            // Add name click handlers
+            document.querySelectorAll('.worker-name').forEach(nameElement => {
+                const workerId = parseInt(nameElement.dataset.id);
+                
+                // Single click - show worker actions
+                nameElement.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    showWorkerActions(workerId);
+                });
+                
+                // Right click for contact menu
+                nameElement.addEventListener('contextmenu', function(e) {
+                    e.preventDefault();
+                    toggleContactMenu(workerId);
+                });
+            });
+            
+            // Add contact button handlers
+            document.querySelectorAll('.contact-btn.call').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const workerId = parseInt(this.dataset.id);
+                    const worker = workers.find(t => t.id === workerId);
+                    if (worker) callWorker(worker.phone);
+                });
+            });
+            
+            document.querySelectorAll('.contact-btn.sms').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const workerId = parseInt(this.dataset.id);
+                    const worker = workers.find(t => t.id === workerId);
+                    if (worker) smsWorker(worker.phone);
+                });
+            });
+            
+            updateStats();
+        }
+
+        function showWorkerActions(workerId) {
+            currentWorkerId = workerId;
+            const worker = workers.find(t => t.id === workerId);
+            
+            if (worker) {
+                // Update selected worker info
+                const infoDiv = document.getElementById('selectedWorkerInfo');
+                infoDiv.innerHTML = `<strong>Saýlanan işgär:</strong> ${worker.lastName} ${worker.firstName} ${worker.fatherName}`;
+                
+                document.getElementById('workerActionsModal').classList.add('show');
+            }
+        }
+
+        function toggleContactMenu(workerId) {
+            if (activeContactMenu && activeContactMenu !== workerId) {
+                const prevMenu = document.getElementById(`contactMenu${activeContactMenu}`);
+                if (prevMenu) prevMenu.classList.remove('show');
+            }
+            
+            const menu = document.getElementById(`contactMenu${workerId}`);
+            if (menu) {
+                menu.classList.toggle('show');
+                activeContactMenu = menu.classList.contains('show') ? workerId : null;
+            }
+        }
+
+        function updateStats() {
+            const total = workers.length;
+            const present = workers.filter(t => t.status === 'present').length;
+            const absent = workers.filter(t => t.status === 'absent').length;
+            const late = workers.filter(t => t.status === 'late').length;
+            
+            document.getElementById('totalWorkers').textContent = total;
+            document.getElementById('presentWorkers').textContent = present;
+            document.getElementById('absentWorkers').textContent = absent;
+            document.getElementById('lateWorkers').textContent = late;
+        }
+
+        function showWorkerDetails(workerId) {
+            const worker = workers.find(t => t.id === workerId);
+            if (!worker) return;
+            
+            currentWorkerId = workerId;
+            
+            // Update details
+            document.getElementById('detailAvatar').textContent = worker.firstName.charAt(0);
+            document.getElementById('detailName').textContent = `${worker.lastName} ${worker.firstName} ${worker.fatherName}`;
+            
+            let statusText = '';
+            switch(worker.status) {
+                case 'present': statusText = 'Işde'; break;
+                case 'absent': statusText = 'Ýok'; break;
+                case 'late': statusText = 'Gijä galan'; break;
+                default: statusText = 'Belli däl';
+            }
+            document.getElementById('detailStatus').textContent = statusText;
+            
+            document.getElementById('detailPhone').textContent = worker.phone;
+            document.getElementById('detailCode').textContent = worker.code;
+            document.getElementById('detailBirthday').textContent = worker.birthday || '-';
+            document.getElementById('detailHours').textContent = `${worker.hoursPerWeek} sagat/hepde`;
+            document.getElementById('detailTime').textContent = worker.time || '-';
+            document.getElementById('detailReason').textContent = worker.reason || '-';
+            document.getElementById('detailType').textContent = worker.type === 'teacher' ? 'Mugallym' : 'Hojalyk işgär';
+            
+            // Update online status
+            const onlineElement = document.getElementById('detailOnline');
+            if (worker.online) {
+                onlineElement.innerHTML = '<i class="fas fa-circle" style="color: var(--success);"></i> Bagly';
+            } else {
+                onlineElement.innerHTML = '<i class="fas fa-circle" style="color: var(--gray);"></i> Bagly däl';
+            }
+            
+            // Update skills
+            const skillsGrid = document.getElementById('detailInstruments');
+            const skillsTitle = document.getElementById('skillsTitle');
+            skillsGrid.innerHTML = '';
+            
+            if (worker.type === 'teacher') {
+                skillsTitle.textContent = 'Okadýan hünärleri';
+                
+                // Primary skill
+                const primaryTag = document.createElement('div');
+                primaryTag.className = 'instrument-tag primary';
+                primaryTag.textContent = worker.primarySkill;
+                skillsGrid.appendChild(primaryTag);
+                
+                // Secondary skills
+                if (worker.secondarySkills && worker.secondarySkills.length > 0) {
+                    worker.secondarySkills.forEach(skill => {
+                        if (skill) {
+                            const tag = document.createElement('div');
+                            tag.className = 'instrument-tag';
+                            tag.textContent = skill;
+                            skillsGrid.appendChild(tag);
+                        }
+                    });
+                }
+            } else {
+                skillsTitle.textContent = 'Wezipesi';
+                
+                // Staff skill
+                const skillTag = document.createElement('div');
+                skillTag.className = 'instrument-tag primary';
+                skillTag.textContent = worker.primarySkill;
+                skillsGrid.appendChild(skillTag);
+            }
+            
+            // Show modal
+            document.getElementById('workerDetailsModal').classList.add('show');
+        }
+
+        function editWorker() {
+            const worker = workers.find(t => t.id === currentWorkerId);
+            if (!worker) return;
+            
+            // Close current modal
+            document.getElementById('workerActionsModal').classList.remove('show');
+            
+            setTimeout(() => {
+                // Fill edit worker form
+                document.getElementById('editWorkerLastName').value = worker.lastName;
+                document.getElementById('editWorkerFirstName').value = worker.firstName;
+                document.getElementById('editWorkerFatherName').value = worker.fatherName;
+                document.getElementById('editWorkerPhone').value = worker.phone;
+                document.getElementById('editWorkerCode').value = worker.code;
+                document.getElementById('editWorkerBirthday').value = worker.birthday || '';
+                document.getElementById('editWorkerHours').value = worker.hoursPerWeek;
+                
+                // Set skill
+                const skillToggle = document.getElementById('editWorkerSkillToggle');
+                skillToggle.textContent = worker.primarySkill;
+                skillToggle.dataset.value = worker.primarySkill;
+                
+                // Load skills into dropdown
+                const dropdown = document.getElementById('editWorkerSkillDropdown');
+                dropdown.innerHTML = '';
+                
+                // Add all skills
+                [...teacherSkills, ...staffSkills].forEach(skill => {
+                    const item = document.createElement('div');
+                    item.className = 'dropdown-item';
+                    item.textContent = skill;
+                    item.dataset.value = skill;
+                    dropdown.appendChild(item);
+                });
+                
+                // Show edit worker modal
+                document.getElementById('editWorkerModal').classList.add('show');
+            }, 300);
+        }
+
+        function updateWorker() {
+            const worker = workers.find(t => t.id === currentWorkerId);
+            if (!worker) return false;
+            
+            const lastName = document.getElementById('editWorkerLastName').value.trim();
+            const firstName = document.getElementById('editWorkerFirstName').value.trim();
+            const fatherName = document.getElementById('editWorkerFatherName').value.trim();
+            const phone = document.getElementById('editWorkerPhone').value.trim();
+            const code = document.getElementById('editWorkerCode').value.trim();
+            const birthday = document.getElementById('editWorkerBirthday').value.trim();
+            const hoursPerWeek = parseInt(document.getElementById('editWorkerHours').value);
+            const primarySkill = document.getElementById('editWorkerSkillToggle').dataset.value;
+            
+            // Validate
+            if (!lastName || !firstName || !fatherName || !phone || !code || !hoursPerWeek || !primarySkill) {
+                showNotification('Ähli hökman meýdanlary dolduryň', 'error');
+                return false;
+            }
+            
+            // Update worker
+            worker.lastName = lastName;
+            worker.firstName = firstName;
+            worker.fatherName = fatherName;
+            worker.fullName = `${lastName} ${firstName} ${fatherName}`;
+            worker.phone = phone;
+            worker.code = code;
+            worker.birthday = birthday;
+            worker.hoursPerWeek = hoursPerWeek;
+            worker.primarySkill = primarySkill;
+            
+            renderWorkersTable();
+            saveWorkers();
+            
+            return true;
+        }
+
+        function deleteWorker() {
+            const worker = workers.find(t => t.id === currentWorkerId);
+            if (!worker) return;
+            
+            const workerType = worker.type === 'teacher' ? 'mugallymy' : 'hojalyk işgärini';
+            
+            document.getElementById('confirmationMessage').textContent = 
+                `"${worker.lastName} ${worker.firstName}" ${workerType} hakykatdan hem öçürmek isleýäňizmi?`;
+            document.getElementById('confirmationModal').classList.add('show');
+        }
+
+        function confirmDeleteWorker() {
+            const workerIndex = workers.findIndex(t => t.id === currentWorkerId);
+            if (workerIndex !== -1) {
+                const worker = workers[workerIndex];
+                const workerName = `${worker.lastName} ${worker.firstName}`;
+                const workerType = worker.type === 'teacher' ? 'mugallym' : 'hojalyk işgäri';
+                
+                workers.splice(workerIndex, 1);
+                renderWorkersTable();
+                saveWorkers();
+                showNotification(`${workerName} ${workerType} öçürildi`);
+            }
+            
+            document.getElementById('confirmationModal').classList.remove('show');
+            document.getElementById('workerActionsModal').classList.remove('show');
+        }
+
+        function openMessageModal() {
+            document.getElementById('messageModal').classList.add('show');
+            resetMessageModal();
+            updateNextStepButton();
+        }
+
+        function resetMessageModal() {
+            document.getElementById('messageText').value = '';
+            document.getElementById('workerSelection').innerHTML = '';
+            document.getElementById('workerSelection').classList.remove('show');
+            document.getElementById('sendOptions').classList.remove('show');
+            
+            // Reset message type
+            document.querySelectorAll('.message-type-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.type === 'all') {
+                    btn.classList.add('active');
+                }
+            });
+            
+            messageType = 'all';
+            selectedWorkers = [];
+        }
+
+        function renderWorkerSelection() {
+            const container = document.getElementById('workerSelection');
+            container.innerHTML = '';
+            
+            if (workers.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: var(--gray);">
+                        <i class="fas fa-users" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <p>Işgär ýok</p>
+                    </div>
+                `;
+                container.classList.add('show');
+                return;
+            }
+            
+            workers.forEach(worker => {
+                const item = document.createElement('div');
+                item.className = 'selection-item';
+                item.dataset.id = worker.id;
+                
+                if (selectedWorkers.includes(worker.id)) {
+                    item.classList.add('selected');
+                }
+                
+                const typeIcon = worker.type === 'teacher' ? 'fa-chalkboard-teacher' : 'fa-tools';
+                
+                item.innerHTML = `
+                    <div class="selection-item-name ${worker.online ? 'active' : 'inactive'}">
+                        <i class="fas ${typeIcon}"></i> ${worker.lastName} ${worker.firstName} ${worker.fatherName}
+                    </div>
+                    <div class="selection-item-subject">${worker.type === 'teacher' ? 'Hünäri' : 'Wezipesi'}: ${worker.primarySkill}</div>
+                    ${selectedWorkers.includes(worker.id) ? 
+                        `<div class="selected-count">${selectedWorkers.indexOf(worker.id) + 1}</div>` : 
+                        ''}
+                `;
+                
+                item.addEventListener('click', function() {
+                    const workerId = parseInt(this.dataset.id);
+                    if (selectedWorkers.includes(workerId)) {
+                        selectedWorkers = selectedWorkers.filter(id => id !== workerId);
+                        this.classList.remove('selected');
+                        this.querySelector('.selected-count')?.remove();
+                    } else {
+                        selectedWorkers.push(workerId);
+                        this.classList.add('selected');
+                        
+                        const count = document.createElement('div');
+                        count.className = 'selected-count';
+                        count.textContent = selectedWorkers.length;
+                        this.appendChild(count);
+                    }
+                    
+                    updateNextStepButton();
+                    // Update selection count display if exists
+                    const selectedCount = document.getElementById('selectedCount');
+                    if (selectedCount) {
+                        selectedCount.textContent = `${selectedWorkers.length} sany saýlandy`;
+                    }
+                });
+                
+                container.appendChild(item);
+            });
+            
+            container.classList.add('show');
+            
+            // Add selected count display
+            const countDisplay = document.createElement('div');
+            countDisplay.id = 'selectedCount';
+            countDisplay.style.marginBottom = '10px';
+            countDisplay.style.color = 'var(--primary)';
+            countDisplay.style.fontWeight = '600';
+            countDisplay.textContent = '0 sany saýlandy';
+            
+            if (selectedWorkers.length > 0) {
+                countDisplay.textContent = `${selectedWorkers.length} sany saýlandy`;
+            }
+            
+            container.insertBefore(countDisplay, container.firstChild);
+        }
+
+        function updateNextStepButton() {
+            const message = document.getElementById('messageText').value.trim();
+            const nextBtn = document.getElementById('nextStepBtn');
+            
+            let isValid = false;
+            
+            if (messageType === 'all') {
+                isValid = message.length > 0;
+            } else {
+                isValid = message.length > 0 && selectedWorkers.length > 0;
+            }
+            
+            if (isValid) {
+                nextBtn.classList.remove('disabled');
+                nextBtn.disabled = false;
+            } else {
+                nextBtn.classList.add('disabled');
+                nextBtn.disabled = true;
+            }
+        }
+
+        function showSendOptions() {
+            document.getElementById('sendOptions').classList.add('show');
+            document.getElementById('nextStepBtn').style.display = 'none';
+        }
+
+        function sendOnlineMessage() {
+            const message = document.getElementById('messageText').value.trim();
+            if (!message) {
+                showNotification('Habar ýazyň', 'error');
+                return;
+            }
+            
+            // Get recipients
+            let recipients = [];
+            if (messageType === 'all') {
+                recipients = workers;
+            } else {
+                recipients = workers.filter(t => selectedWorkers.includes(t.id));
+            }
+            
+            if (recipients.length === 0) {
+                showNotification('Ibermek üçin işgär ýok', 'error');
+                return;
+            }
+            
+            // Save message to localStorage for worker apps
+            const messageData = {
+                id: Date.now(),
+                type: 'online',
+                message: message,
+                recipients: recipients.map(t => t.code),
+                timestamp: new Date().toISOString(),
+                from: 'Ýolbaşçy'
+            };
+            
+            try {
+                // Save general message
+                localStorage.setItem('manager_message', JSON.stringify(messageData));
+                
+                // Also save personal messages for each selected worker
+                if (messageType === 'specific') {
+                    recipients.forEach(worker => {
+                        const personalMessage = {
+                            id: Date.now() + worker.id,
+                            message: message,
+                            timestamp: new Date().toISOString()
+                        };
+                        localStorage.setItem(`personal_message_${worker.code}`, JSON.stringify(personalMessage));
+                    });
+                }
+                
+                showNotification(`${recipients.length} sany işgära online habar iberildi`);
+                closeMessageModal();
+            } catch (e) {
+                showNotification("Habar iberilmedi", 'error');
+            }
+        }
+
+        function sendSMSMessage() {
+            const message = document.getElementById('messageText').value.trim();
+            if (!message) {
+                showNotification('Habar ýazyň', 'error');
+                return;
+            }
+            
+            // Get recipients
+            let recipients = [];
+            if (messageType === 'all') {
+                recipients = workers;
+            } else {
+                recipients = workers.filter(t => selectedWorkers.includes(t.id));
+            }
+            
+            if (recipients.length === 0) {
+                showNotification('Ibermek üçin işgär ýok', 'error');
+                return;
+            }
+            
+            // Create SMS link
+            const numbers = recipients.map(t => t.phone.replace(/\s+/g, '')).join(',');
+            const encodedMessage = encodeURIComponent(message);
+            
+            window.location.href = `sms:${numbers}?body=${encodedMessage}`;
+            closeMessageModal();
+        }
+
+        function callWorker(phone) {
+            if (confirm(`${phone} nomerine jaň etmek isleýäňizmi?`)) {
+                window.location.href = `tel:${phone}`;
+                if (activeContactMenu) {
+                    const menu = document.getElementById(`contactMenu${activeContactMenu}`);
+                    if (menu) menu.classList.remove('show');
+                    activeContactMenu = null;
+                }
+            }
+        }
+
+        function smsWorker(phone) {
+            const message = encodeURIComponent("Salam, işe geliş wagtyňyz barada habarlaşmak isleýäris.");
+            window.location.href = `sms:${phone}?body=${message}`;
+            if (activeContactMenu) {
+                const menu = document.getElementById(`contactMenu${activeContactMenu}`);
+                if (menu) menu.classList.remove('show');
+                activeContactMenu = null;
+            }
+        }
+
+        function saveWorkers() {
+            try {
+                localStorage.setItem('saz_mekdep_workers', JSON.stringify(workers));
+            } catch (e) {
+                console.error('Işgärler saklanmady:', e);
+            }
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            
+            notification.innerHTML = `
+                <div class="notification-icon">
+                    <i class="fas fa-${type === 'success' ? 'check' : 'exclamation'}"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">${type === 'success' ? 'Üstünlikli' : 'Ýalňyşlyk'}</div>
+                    <div class="notification-message">${message}</div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => notification.classList.add('show'), 10);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        function closeMessageModal() {
+            document.getElementById('messageModal').classList.remove('show');
+        }
+
+        function sortByTime() {
+            const sortIcon = document.querySelector('#sortTime i');
+            if (timeSortDirection === 'asc') {
+                timeSortDirection = 'desc';
+                sortIcon.className = 'fas fa-sort-down';
+            } else {
+                timeSortDirection = 'asc';
+                sortIcon.className = 'fas fa-sort-up';
+            }
+            renderWorkersTable();
+        }
+
+        function setupEventListeners() {
+            // Close contact menus when clicking outside
+            document.addEventListener('click', function() {
+                if (activeContactMenu) {
+                    const menu = document.getElementById(`contactMenu${activeContactMenu}`);
+                    if (menu) menu.classList.remove('show');
+                    activeContactMenu = null;
+                }
+            });
+            
+            // Message button
+            document.getElementById('messageBtn').addEventListener('click', openMessageModal);
+            
+            // Refresh button
+            document.getElementById('refreshBtn').addEventListener('click', function() {
+                loadWorkers();
+                checkWorkersStatus();
+                showNotification('Täzelendi');
+            });
+            
+            // Sort by time
+            document.getElementById('sortTime').addEventListener('click', sortByTime);
+            
+            // Close buttons
+            document.getElementById('closeActionsModal').addEventListener('click', function() {
+                document.getElementById('workerActionsModal').classList.remove('show');
+            });
+            
+            document.getElementById('closeDetailsModal').addEventListener('click', function() {
+                document.getElementById('workerDetailsModal').classList.remove('show');
+            });
+            
+            document.getElementById('closeConfirmationModal').addEventListener('click', function() {
+                document.getElementById('confirmationModal').classList.remove('show');
+            });
+            
+            document.getElementById('closeEditWorkerModal').addEventListener('click', function() {
+                document.getElementById('editWorkerModal').classList.remove('show');
+            });
+            
+            document.getElementById('closeMessageModal').addEventListener('click', function() {
+                document.getElementById('messageModal').classList.remove('show');
+            });
+            
+            // Cancel buttons
+            document.getElementById('cancelEditWorkerBtn').addEventListener('click', function() {
+                document.getElementById('editWorkerModal').classList.remove('show');
+            });
+            
+            document.getElementById('cancelMessageBtn').addEventListener('click', function() {
+                document.getElementById('messageModal').classList.remove('show');
+            });
+            
+            document.getElementById('closeDetailsBtn').addEventListener('click', function() {
+                document.getElementById('workerDetailsModal').classList.remove('show');
+            });
+            
+            document.getElementById('closeActionsBtn').addEventListener('click', function() {
+                document.getElementById('workerActionsModal').classList.remove('show');
+            });
+            
+            document.getElementById('cancelDeleteBtn').addEventListener('click', function() {
+                document.getElementById('confirmationModal').classList.remove('show');
+            });
+            
+            // Worker action buttons
+            document.getElementById('callWorkerBtn').addEventListener('click', function() {
+                const worker = workers.find(t => t.id === currentWorkerId);
+                if (worker) callWorker(worker.phone);
+                document.getElementById('workerActionsModal').classList.remove('show');
+            });
+            
+            document.getElementById('smsWorkerBtn').addEventListener('click', function() {
+                const worker = workers.find(t => t.id === currentWorkerId);
+                if (worker) smsWorker(worker.phone);
+                document.getElementById('workerActionsModal').classList.remove('show');
+            });
+            
+            document.getElementById('editWorkerBtn2').addEventListener('click', editWorker);
+            
+            document.getElementById('workerDetailsBtn').addEventListener('click', function() {
+                document.getElementById('workerActionsModal').classList.remove('show');
+                setTimeout(() => {
+                    showWorkerDetails(currentWorkerId);
+                }, 300);
+            });
+            
+            document.getElementById('deleteWorkerBtn').addEventListener('click', deleteWorker);
+            
+            document.getElementById('confirmDeleteBtn').addEventListener('click', confirmDeleteWorker);
+            
+            // Edit worker button from details modal
+            document.getElementById('editWorkerBtn').addEventListener('click', function() {
+                document.getElementById('workerDetailsModal').classList.remove('show');
+                setTimeout(() => {
+                    editWorker();
+                }, 300);
+            });
+            
+            // Close modals when clicking outside
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.remove('show');
+                    }
+                });
+            });
+            
+            // Dropdown toggles
+            document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+                toggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    
+                    const dropdownId = this.id.replace('Toggle', 'Dropdown');
+                    const dropdown = document.getElementById(dropdownId);
+                    
+                    // Close all other dropdowns
+                    document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                        if (menu.id !== dropdownId) {
+                            menu.classList.remove('show');
+                            const otherToggle = document.querySelector(`[aria-controls="${menu.id}"]`);
+                            if (otherToggle) otherToggle.classList.remove('open');
+                        }
+                    });
+                    
+                    // Toggle this dropdown
+                    dropdown.classList.toggle('show');
+                    this.classList.toggle('open');
+                });
+            });
+            
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', function() {
+                document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                    menu.classList.remove('show');
+                });
+                document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+                    toggle.classList.remove('open');
+                });
+            });
+            
+            // Edit worker form
+            document.getElementById('editWorkerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (updateWorker()) {
+                    document.getElementById('editWorkerModal').classList.remove('show');
+                    showNotification('Işgär maglumatlary düzedildi');
+                }
+            });
+            
+            // Message type selection
+            document.querySelectorAll('.message-type-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.message-type-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    messageType = this.dataset.type;
+                    
+                    if (messageType === 'specific') {
+                        renderWorkerSelection();
+                    } else {
+                        document.getElementById('workerSelection').classList.remove('show');
+                    }
+                    
+                    updateNextStepButton();
+                });
+            });
+            
+            // Message text input
+            document.getElementById('messageText').addEventListener('input', updateNextStepButton);
+            
+            // Next step button
+            document.getElementById('nextStepBtn').addEventListener('click', function(e) {
+                if (!this.classList.contains('disabled')) {
+                    showSendOptions();
+                }
+            });
+            
+            // Send buttons
+            document.getElementById('sendOnline').addEventListener('click', sendOnlineMessage);
+            document.getElementById('sendSMS').addEventListener('click', sendSMSMessage);
+            
+            // Dropdown items
+            document.querySelectorAll('.dropdown-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const dropdown = this.closest('.dropdown-menu');
+                    const toggle = document.querySelector(`[aria-controls="${dropdown.id}"]`);
+                    
+                    if (toggle) {
+                        toggle.textContent = this.textContent;
+                        toggle.dataset.value = this.dataset.value;
+                        toggle.classList.remove('open');
+                        dropdown.classList.remove('show');
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
